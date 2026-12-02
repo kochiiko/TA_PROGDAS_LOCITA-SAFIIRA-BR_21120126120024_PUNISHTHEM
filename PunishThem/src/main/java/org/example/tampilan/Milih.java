@@ -9,6 +9,7 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
+import org.example.Main;
 import org.example.aset.Namanya;
 
 import java.util.function.Consumer;
@@ -37,16 +38,26 @@ public class Milih {
 
         Button mulai = new Button("Next");
         mulai.setOnAction(e -> {
-            if (namanya.getGambarKarakter() == null || namanya.getGambarLokasi() == null) {
-                peringatan.setText("pilih dulu!!");
-            } else {
-                // nanti: Main.showScreen(new Gameplay(namanya).getLayout());
-                System.out.println(namanya.getGambarKarakter() + " | " + namanya.getGambarLokasi());
-            }
+                if (namanya.getGambarKarakter() == null || namanya.getGambarLokasi() == null) {
+                    peringatan.setText("pilih dulu!!");
+                } else {
+                    Main.showScreen(new Gameplay(namanya).getLayout());
+                }
         });
+
 
         layout = new VBox(20, judulWujud, barisWujud, judulLokasi, barisLokasi, peringatan, mulai);
         layout.setAlignment(Pos.CENTER);
+
+        // background
+        Image bg = new Image(getClass().getResourceAsStream("/background/backlay.png"));
+        BackgroundSize size = new BackgroundSize(100, 100, true, true, false, true); // cover
+        layout.setBackground(new Background(new BackgroundImage(
+                bg,
+                BackgroundRepeat.NO_REPEAT,
+                BackgroundRepeat.NO_REPEAT,
+                BackgroundPosition.CENTER,
+                size)));
     }
 
     // bikin satu baris 3 gambar yang bisa diklik, yang terpilih dikasih glow
@@ -66,14 +77,7 @@ public class Milih {
             baris.getChildren().add(kartu);
         }
         return baris;
-        Image bg = new Image(getClass().getResourceAsStream("/background/backlay.png"));
-        BackgroundSize size = new BackgroundSize(100, 100, true, true, false, true);
-        layout.setBackground(new Background(new BackgroundImage(
-                bg,
-                BackgroundRepeat.NO_REPEAT,
-                BackgroundRepeat.NO_REPEAT,
-                BackgroundPosition.CENTER,
-                size)));
+
     }
 
     public VBox getLayout() {
