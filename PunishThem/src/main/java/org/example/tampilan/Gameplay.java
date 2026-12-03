@@ -1,13 +1,14 @@
 package org.example.tampilan;
 
+import javafx.geometry.Pos;
 import javafx.animation.KeyFrame;
 import javafx.animation.PauseTransition;
 import javafx.animation.Timeline;
 import javafx.animation.TranslateTransition;
 import javafx.geometry.Point2D;
-import javafx.geometry.Pos;
 import javafx.scene.Cursor;
 import javafx.scene.Node;
+import javafx.scene.control.Button;
 import javafx.scene.control.ProgressBar;
 import javafx.scene.effect.Blend;
 import javafx.scene.effect.BlendMode;
@@ -22,6 +23,7 @@ import javafx.scene.control.Label;
 import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
 import javafx.util.Duration;
+import javafx.scene.layout.*;
 import org.example.Main;
 import org.example.aset.Namanya;
 import org.example.aset.Senjata;
@@ -66,6 +68,9 @@ public class Gameplay {
 
     public Gameplay(Namanya namanya) {
         layar.setPrefSize(800, 600);
+
+        Button kembali = new Button("Back");
+        kembali.setOnAction(e -> Main.showScreen(new Milih(namanya).getLayout()));
 
         // background
         ImageView bg = new ImageView(muat(namanya.getGambarLokasi()));
@@ -153,7 +158,7 @@ public class Gameplay {
         });
 
         // kursorSenjata paling akhir supaya tampil paling atas
-        layar.getChildren().addAll(bg, karakter ,labelNama , hpBar, barSenjata, kursorSenjata);
+        layar.getChildren().addAll(bg, karakter ,labelNama , hpBar, barSenjata, kursorSenjata, kembali);
     }
 
     // kedip merah + goyang

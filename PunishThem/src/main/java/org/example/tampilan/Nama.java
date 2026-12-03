@@ -9,6 +9,8 @@ import javafx.scene.layout.*;
 import org.example.Main;
 import org.example.aset.Namanya;
 
+import static java.awt.SystemColor.text;
+
 public class Nama {
     private final VBox layout;
 
@@ -17,9 +19,9 @@ public class Nama {
 
         TextField input = new TextField();
         input.setPromptText("uhm..");
-        input.setMaxWidth(250);          // biar nggak melebar penuh
+        input.setMaxWidth(250);          // maks lebar isi kotak text itu
 
-        Label peringatan = new Label("");  // kosong dulu, diisi kalau nama belum diisi
+        Label peringatan = new Label("");  //isi nama, kosong dulu
 
         Button lanjut = new Button("Next");
         lanjut.setOnAction(e -> {
@@ -35,7 +37,7 @@ public class Nama {
         });
 
         layout = new VBox(20, judul, input, peringatan, lanjut);
-        layout.setAlignment(Pos.CENTER);   // ini yang bikin semuanya di tengah
+        layout.setAlignment(Pos.CENTER);   // buat semuany tengah
         Image bg = new Image(getClass().getResourceAsStream("/background/backlay.png"));
         BackgroundSize size = new BackgroundSize(100, 100, true, true, false, true);
         layout.setBackground(new Background(new BackgroundImage(

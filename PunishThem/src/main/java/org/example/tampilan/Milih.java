@@ -45,8 +45,11 @@ public class Milih {
                 }
         });
 
+        Button kembali = new Button("Back");
+        kembali.setOnAction(e -> Main.showScreen(new Nama().getLayout()));
 
-        layout = new VBox(20, judulWujud, barisWujud, judulLokasi, barisLokasi, peringatan, mulai);
+
+        layout = new VBox(20, judulWujud, barisWujud, judulLokasi, barisLokasi, peringatan, mulai, kembali);
         layout.setAlignment(Pos.CENTER);
 
         // background
