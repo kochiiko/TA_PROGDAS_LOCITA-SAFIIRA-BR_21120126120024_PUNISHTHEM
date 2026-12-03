@@ -38,7 +38,7 @@ public class Gameplay {
             new Pipa(),
     };
     private Senjata senjataTerpilih = daftarSenjata[0];   // default: paling kiri
-    private final int hpMax = 100;
+    private final int hpMax = 200;
     private int hp = hpMax;
     private boolean selesai = false;   // supaya layar End cuma dipanggil sekali
 

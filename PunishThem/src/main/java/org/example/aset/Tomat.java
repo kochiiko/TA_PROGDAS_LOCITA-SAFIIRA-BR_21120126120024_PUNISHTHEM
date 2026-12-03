@@ -9,7 +9,7 @@ import javafx.util.Duration;
 public class Tomat extends Senjata {
 
     public Tomat() {
-        super("Tomat", 10, "/senjata/tomat1.png","/senjata/tomat2.png"); // nama, damage, gambar utuh (ikon)
+        super("Tomat", 5, "/senjata/tomat1.png","/senjata/tomat2.png"); // nama, damage, gambar utuh (ikon)
     }
 
     @Override

@@ -3,6 +3,7 @@ package org.example.tampilan;
 import javafx.geometry.Pos;
 import javafx.scene.control.Button;
 import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.scene.layout.*;
 import org.example.Main;
 
@@ -13,7 +14,11 @@ public class Menu {
         Button play = new Button("Play");
         play.setOnAction(e -> Main.showScreen(new Nama().getLayout()));
 
-        layout = new VBox(30, play);
+        ImageView judul = new ImageView(new Image(getClass().getResourceAsStream("/background/judul.png")));
+        judul.setFitWidth(400);         // lebar gambar, sesuaikan
+        judul.setPreserveRatio(true);   // biar tidak gepeng
+
+        layout = new VBox(10, judul, play);
         layout.setAlignment(Pos.CENTER);
 
         // background, harus setelah layout dibuat

@@ -19,8 +19,8 @@ public class Milih {
 
     private final String[] karakter = {
             "/karakter/makhluk1.png",
-            "/karakter/makhluk1.png",
-            "/karakter/makhluk1.png"
+            "/karakter/makhluk2.png",
+            "/karakter/makhluk3.png"
     };
     private final String[] lokasi = {
             "/background/jailroom.png",
@@ -71,7 +71,7 @@ public class Milih {
             int index = i;
             kartu.setOnMouseClicked(e -> {
                 for (Node n : baris.getChildren()) n.setEffect(null);
-                kartu.setEffect(new DropShadow(25, Color.DODGERBLUE));
+                kartu.setEffect(new DropShadow(25, Color.DARKRED));
                 saatDipilih.accept(index);
             });
             baris.getChildren().add(kartu);

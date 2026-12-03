@@ -52,7 +52,7 @@ public class End {
         String dasar = "-fx-background-color: transparent; -fx-font-size: 34px; "
                 + "-fx-cursor: hand; -fx-focus-color: transparent; -fx-faint-focus-color: transparent; ";
         String normal = dasar + "-fx-text-fill: white;";
-        String hover = dasar + "-fx-text-fill: gold;";
+        String hover = dasar + "-fx-text-fill: pink;";
 
         Button b = new Button(teks);
         b.setStyle(normal);

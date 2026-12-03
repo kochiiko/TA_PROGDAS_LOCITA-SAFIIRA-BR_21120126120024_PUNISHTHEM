@@ -13,7 +13,7 @@ public class Nama {
     private final VBox layout;
 
     public Nama() {
-        Label judul = new Label("What's on ur mind?");
+        Label judul = new Label("What's bothering u?");
 
         TextField input = new TextField();
         input.setPromptText("uhm..");
@@ -25,7 +25,7 @@ public class Nama {
         lanjut.setOnAction(e -> {
             String nama = input.getText().trim();
             if (nama.isEmpty()) {
-                peringatan.setText("You should have something on ur mind!");
+                peringatan.setText("You sure..? (come on, there should be D:)");
             } else {
                 Namanya namanya = new Namanya(nama);
                 System.out.println("Nama: " + namanya.getNama());

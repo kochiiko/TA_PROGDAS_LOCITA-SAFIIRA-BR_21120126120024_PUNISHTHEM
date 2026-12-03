@@ -9,7 +9,7 @@ import javafx.util.Duration;
 public class Panci extends Senjata {
 
     public Panci() {
-        super("panci", 10, "/senjata/panci1.png", "/senjata/panci2.png"); // nama, damage, gambar utuh (ikon)
+        super("panci", 15, "/senjata/panci1.png", "/senjata/panci2.png"); // nama, damage, gambar utuh (ikon)
     }
 
     @Override
