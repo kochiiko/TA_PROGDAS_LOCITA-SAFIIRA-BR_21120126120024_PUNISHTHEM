@@ -18,19 +18,33 @@ import javafx.scene.image.ImageView;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Pane;
 import javafx.scene.paint.Color;
+import javafx.scene.control.Label;
+import javafx.scene.text.Font;
+import javafx.scene.text.FontWeight;
 import javafx.util.Duration;
+import org.example.Main;
 import org.example.aset.Namanya;
 import org.example.aset.Senjata;
 import org.example.aset.*;
+
 
 public class Gameplay {
     private final Pane layar = new Pane();
     private final Senjata[] daftarSenjata = {
             new Tomat(),
+            new Pisau(),
+            new Panci(),
+            new Kursi(),
+            new Pipa(),
     };
     private Senjata senjataTerpilih = daftarSenjata[0];   // default: paling kiri
     private final int hpMax = 100;
     private int hp = hpMax;
+    private boolean selesai = false;   // supaya layar End cuma dipanggil sekali
+
+    // ukuran maksimal gambar senjata (kotak, rasio asli tetap dijaga)
+    private static final double UKURAN_KURSOR = 100;
+    private static final double UKURAN_IKON = 60;
 
     // gambar senjata yang mengikuti kursor
     private final ImageView kursorSenjata = new ImageView();
@@ -42,6 +56,12 @@ public class Gameplay {
     private void pakaiSenjata(Senjata s) {
         senjataTerpilih = s;
         kursorSenjata.setImage(muat(s.getGambarUtuh()));
+    }
+
+    // taruh gambar senjata tepat di tengah kursor
+    private void posisiKursor(double x, double y) {
+        kursorSenjata.setLayoutX(x - kursorSenjata.getLayoutBounds().getWidth() / 2);
+        kursorSenjata.setLayoutY(y - kursorSenjata.getLayoutBounds().getHeight() / 2);
     }
 
     public Gameplay(Namanya namanya) {
@@ -65,6 +85,18 @@ public class Gameplay {
         hpBar.setLayoutX(250);
         hpBar.setLayoutY(20);
 
+        // nama target di atas hp bar
+        Label labelNama = new Label(namanya.getNama());
+        labelNama.setPrefWidth(300);                 // sama dengan lebar hpBar
+        labelNama.setAlignment(Pos.CENTER);
+        labelNama.setLayoutX(250);                   // sama dengan hpBar
+        labelNama.setLayoutY(8);
+        labelNama.setFont(Font.font("System", FontWeight.BOLD, 20));
+        labelNama.setTextFill(Color.WHITE);
+        labelNama.setEffect(new DropShadow(4, Color.BLACK));   // supaya terbaca di background terang
+
+        hpBar.setLayoutY(40);                        // turunkan bar (tadinya 20)
+
         // bar senjata di bawah
         HBox barSenjata = new HBox(20);
         barSenjata.setAlignment(Pos.CENTER);
@@ -72,8 +104,9 @@ public class Gameplay {
         barSenjata.setLayoutY(500);
         for (Senjata s : daftarSenjata) {
             ImageView ikon = new ImageView(muat(s.getGambarUtuh()));
-            ikon.setFitWidth(60);
-            ikon.setFitHeight(60);
+            ikon.setFitWidth(UKURAN_IKON);
+            ikon.setFitHeight(UKURAN_IKON);
+            ikon.setPreserveRatio(true);   // muat dalam kotak 60x60 tanpa gepeng
             ikon.setOnMouseClicked(e -> {
                 pakaiSenjata(s);
                 for (Node n : barSenjata.getChildren()) n.setEffect(null);
@@ -84,19 +117,19 @@ public class Gameplay {
         barSenjata.getChildren().get(0).setEffect(new DropShadow(20, Color.GOLD)); // highlight default
 
         // senjata ikut kursor
-        kursorSenjata.setFitWidth(80);
+        kursorSenjata.setFitWidth(UKURAN_KURSOR);
+        kursorSenjata.setFitHeight(UKURAN_KURSOR);
         kursorSenjata.setPreserveRatio(true);
         kursorSenjata.setMouseTransparent(true);   // supaya klik tembus ke karakter
         pakaiSenjata(senjataTerpilih);
 
         layar.setCursor(Cursor.NONE);
-        layar.setOnMouseMoved(e -> {
-            kursorSenjata.setLayoutX(e.getX() - 40);
-            kursorSenjata.setLayoutY(e.getY() - 40);
-        });
+        layar.setOnMouseMoved(e -> posisiKursor(e.getX(), e.getY()));
 
         // klik karakter = serang
         karakter.setOnMouseClicked(e -> {
+            if (selesai) return;
+
             Point2D p = layar.sceneToLocal(e.getSceneX(), e.getSceneY());
             senjataTerpilih.efek(layar, p.getX(), p.getY());
             kenaHit(karakter);
@@ -111,13 +144,16 @@ public class Gameplay {
             hpBar.setProgress(Math.max(hp, 0) / (double) hpMax);
 
             if (hp <= 0) {
-                // nanti: Main.showScreen(new End(namanya).getLayout());
-                System.out.println("KO!");
+                selesai = true;
+                // kasih jeda sebentar supaya pukulan terakhir kelihatan dulu
+                PauseTransition keEnd = new PauseTransition(Duration.millis(700));
+                keEnd.setOnFinished(ev -> Main.showScreen(new End(namanya).getLayout()));
+                keEnd.play();
             }
         });
 
         // kursorSenjata paling akhir supaya tampil paling atas
-        layar.getChildren().addAll(bg, karakter, hpBar, barSenjata, kursorSenjata);
+        layar.getChildren().addAll(bg, karakter ,labelNama , hpBar, barSenjata, kursorSenjata);
     }
 
     // kedip merah + goyang
