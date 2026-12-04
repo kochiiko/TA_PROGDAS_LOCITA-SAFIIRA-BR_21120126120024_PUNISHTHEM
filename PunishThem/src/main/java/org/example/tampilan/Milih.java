@@ -1,6 +1,8 @@
 package org.example.tampilan;
 
 import javafx.geometry.Pos;
+import javafx.geometry.Insets;
+import javafx.scene.layout.StackPane;
 import javafx.scene.Node;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
@@ -48,8 +50,11 @@ public class Milih {
         Button kembali = new Button("Back");
         kembali.setOnAction(e -> Main.showScreen(new Nama().getLayout()));
 
+        StackPane barisBawah = new StackPane(mulai, kembali);
+        StackPane.setAlignment(kembali, Pos.CENTER_LEFT);
+        StackPane.setMargin(kembali, new Insets(0, 0, 0, 30)); // jarak 30 dari kiri
 
-        layout = new VBox(20, judulWujud, barisWujud, judulLokasi, barisLokasi, peringatan, mulai, kembali);
+        layout = new VBox(20, judulWujud, barisWujud, judulLokasi, barisLokasi, peringatan, barisBawah);
         layout.setAlignment(Pos.CENTER);
 
         // background

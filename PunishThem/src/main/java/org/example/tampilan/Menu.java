@@ -12,7 +12,7 @@ public class Menu {
 
     public Menu() {
         Button play = new Button("Play");
-        play.setOnAction(e -> Main.showScreen(new Nama().getLayout()));
+        play.setOnAction(e -> Main.showScreen(new Nama().getLayout())); //bagian tombol play biar dilempar tampilannya ke menu nama
 
         ImageView judul = new ImageView(new Image(getClass().getResourceAsStream("/background/judul.png")));
         judul.setFitWidth(400);         // lebar gambar, sesuaikan

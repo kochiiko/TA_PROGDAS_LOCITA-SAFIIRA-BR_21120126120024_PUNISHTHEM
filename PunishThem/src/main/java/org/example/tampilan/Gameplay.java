@@ -46,7 +46,7 @@ public class Gameplay {
 
     // ukuran maksimal gambar senjata (kotak, rasio asli tetap dijaga)
     private static final double UKURAN_KURSOR = 100;
-    private static final double UKURAN_IKON = 60;
+    private static final double UKURAN_IKON = 75;
 
     // gambar senjata yang mengikuti kursor
     private final ImageView kursorSenjata = new ImageView();
@@ -69,9 +69,6 @@ public class Gameplay {
     public Gameplay(Namanya namanya) {
         layar.setPrefSize(800, 600);
 
-        Button kembali = new Button("Back");
-        kembali.setOnAction(e -> Main.showScreen(new Milih(namanya).getLayout()));
-
         // background
         ImageView bg = new ImageView(muat(namanya.getGambarLokasi()));
         bg.setFitWidth(800);
@@ -79,10 +76,10 @@ public class Gameplay {
 
         // karakter di tengah
         ImageView karakter = new ImageView(muat(namanya.getGambarKarakter()));
-        karakter.setFitHeight(300);
+        karakter.setFitHeight(400);
         karakter.setPreserveRatio(true);
         karakter.setLayoutX((800 - karakter.getLayoutBounds().getWidth()) / 2);
-        karakter.setLayoutY(150);
+        karakter.setLayoutY(70);
 
         // hp bar
         ProgressBar hpBar = new ProgressBar(1.0);
@@ -111,6 +108,8 @@ public class Gameplay {
             ImageView ikon = new ImageView(muat(s.getGambarUtuh()));
             ikon.setFitWidth(UKURAN_IKON);
             ikon.setFitHeight(UKURAN_IKON);
+            ikon.setPreserveRatio(true);
+            ikon.setPickOnBounds(true);   // seluruh kotak gambar bisa diklik
             ikon.setPreserveRatio(true);   // muat dalam kotak 60x60 tanpa gepeng
             ikon.setOnMouseClicked(e -> {
                 pakaiSenjata(s);
@@ -157,8 +156,14 @@ public class Gameplay {
             }
         });
 
-        // kursorSenjata paling akhir supaya tampil paling atas
-        layar.getChildren().addAll(bg, karakter ,labelNama , hpBar, barSenjata, kursorSenjata, kembali);
+        Button kembali = new Button("Back");
+        kembali.setOnAction(e -> Main.showScreen(new Milih(namanya).getLayout()));
+
+        kembali.setLayoutX(30);    // jarak dari kiri
+        kembali.setLayoutY(517);   // sejajar dengan senjata
+
+// kursorSenjata paling akhir supaya tampil paling atas
+        layar.getChildren().addAll(bg, karakter, labelNama, hpBar, barSenjata, kembali, kursorSenjata);
     }
 
     // kedip merah + goyang
@@ -173,7 +178,8 @@ public class Gameplay {
         kedip.play();
 
         TranslateTransition goyang = new TranslateTransition(Duration.millis(50), karakter);
-        goyang.setByX(10);
+        goyang.setFromX(0);
+        goyang.setToX(10);
         goyang.setCycleCount(6);
         goyang.setAutoReverse(true);
         goyang.play();

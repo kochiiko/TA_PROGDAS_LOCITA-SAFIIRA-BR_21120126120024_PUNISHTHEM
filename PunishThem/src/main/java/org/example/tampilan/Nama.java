@@ -9,8 +9,6 @@ import javafx.scene.layout.*;
 import org.example.Main;
 import org.example.aset.Namanya;
 
-import static java.awt.SystemColor.text;
-
 public class Nama {
     private final VBox layout;
 
@@ -36,7 +34,7 @@ public class Nama {
 
         });
 
-        layout = new VBox(20, judul, input, peringatan, lanjut);
+        layout = new VBox(10, judul, input, peringatan, lanjut);
         layout.setAlignment(Pos.CENTER);   // buat semuany tengah
         Image bg = new Image(getClass().getResourceAsStream("/background/backlay.png"));
         BackgroundSize size = new BackgroundSize(100, 100, true, true, false, true);
